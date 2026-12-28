@@ -53,6 +53,23 @@ int main() {
 		else if (cmd == "SIZE" && tokens.size() == 1){
 			cout << storage.size() << endl;
 		}
+		else if (cmd == "EXPIRE" && tokens.size() == 3) {
+			try {
+				int seconds = std::stoi(tokens[2]);
+				if (seconds <= 0) {
+					cout << "ERR invalid expire time" << endl;
+				}
+				else {
+					cout << (storage.expire(tokens[1], seconds) ? 1 : 0) << endl;
+				}
+			}
+			catch (std::exception&) {
+				cout << "ERR value is not an integer or out of range" << endl;
+			}
+		}
+		else if (cmd == "TTL" && tokens.size() == 2) {
+			cout << storage.ttl(tokens[1]) << endl;
+		}
 		else if (cmd == "EXIT" && tokens.size() == 1) {
 			break;
 		}
@@ -63,6 +80,8 @@ int main() {
 				<< "DEL <key> - delete value by key" << endl
 				<< "EXISTS <key> - checks for the existence of a key (1 - exists, 0 - does not exist)" << endl
 				<< "SIZE - returns the current number of keys" << endl
+				<< "EXPIRE <key> <seconds> - writes data to the key and sets it to TTL" << endl
+				<< "TTL <key> - returns TTL by key" << endl
 				<< "EXIT - exit the program" << endl;
 		}
 		else if(cmd != "") {
