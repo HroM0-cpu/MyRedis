@@ -3,12 +3,13 @@
 #include <unordered_map>
 #include <sstream>
 #include <vector>
+#include "Storage.h"
 
 using namespace std;
 
 int main() {
-	unordered_map<string, string> db;
 	string line;
+	Storage storage;
 
 	cout << "Enter command: " << endl;
 	while(true)
@@ -31,34 +32,26 @@ int main() {
 		const string cmd = tokens[0];
 
 		if (cmd == "SET" && tokens.size() == 3) {
-			db[tokens[1]] = tokens[2];
+			storage.set(tokens[1], tokens[2]);
 			cout << "OK" << endl;
 		}
-		else if(cmd == "GET" && tokens.size() == 2) {
-			if (db.contains(tokens[1]))
-			{
-				cout << db[tokens[1]] << endl;
+		else if (cmd == "GET" && tokens.size() == 2) {
+			auto val = storage.get(tokens[1]);
+			if (val.has_value()) {
+				cout << *val << endl;
 			}
-			else
-			{
+			else {
 				cout << "Key not found" << endl;
 			}
 		}
 		else if (cmd == "DEL" && tokens.size() == 2) {
-			if (db.erase(tokens[1]) == 0) {
-				cout << "Key not found" << endl;
-			}
+			cout << storage.del(tokens[1]) << endl;
 		}
 		else if (cmd == "EXISTS" && tokens.size() == 2) {
-			if (db.contains(tokens[1])){
-				cout << 1 << endl;
-			}
-			else {
-				cout << 0 << endl;
-			}
+			cout << storage.exists(tokens[1]) << endl;
 		}
 		else if (cmd == "SIZE" && tokens.size() == 1){
-			cout << db.size() << endl;
+			cout << storage.size() << endl;
 		}
 		else if (cmd == "EXIT" && tokens.size() == 1) {
 			break;
