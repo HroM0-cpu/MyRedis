@@ -3,6 +3,7 @@
 #include <optional>
 #include <string>
 #include <chrono>
+#include <fstream>
 
 class Storage {
 	struct Entry {
@@ -14,6 +15,8 @@ class Storage {
 	bool isExpired(const std::string& key);
 
 public:
+	explicit Storage(const std::string& filename = "dump.db") { load(filename); }
+
 	void set(const std::string& key, const std::string& value);
 	std::optional<std::string> get(const std::string& key);
 	bool del(const std::string& key);
@@ -21,4 +24,6 @@ public:
 	size_t size();
 	bool expire(const std::string& key, int seconds);
 	long long ttl(const std::string& key);
+	bool save(const std::string& filename = "dump.db");
+	bool load(const std::string& filename = "dump.db");
 };

@@ -70,6 +70,24 @@ int main() {
 		else if (cmd == "TTL" && tokens.size() == 2) {
 			cout << storage.ttl(tokens[1]) << endl;
 		}
+		else if (cmd == "SAVE" && tokens.size() == 1) {
+
+			if (storage.save()) {
+				cout << 1 << endl;
+			}
+			else {
+				cout << 0 << endl;
+			}
+		}
+		else if (cmd == "LOAD" && tokens.size() == 1) {
+			if (storage.load()) {
+				cout << 1 << endl;
+			}
+			else
+			{
+				cout << 0 << endl;
+			}
+		}
 		else if (cmd == "EXIT" && tokens.size() == 1) {
 			break;
 		}
@@ -82,6 +100,8 @@ int main() {
 				<< "SIZE - returns the current number of keys" << endl
 				<< "EXPIRE <key> <seconds> - writes data to the key and sets it to TTL" << endl
 				<< "TTL <key> - returns TTL by key" << endl
+				<< "SAVE - save data in file dump.db" << endl
+				<< "LOAD - load data from file dump.db" << endl
 				<< "EXIT - exit the program" << endl;
 		}
 		else if(cmd != "") {

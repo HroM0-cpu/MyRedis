@@ -65,3 +65,49 @@ long long Storage::ttl(const std::string& key) {
 	return std::chrono::duration_cast<std::chrono::seconds>(remaining).count();
 }
 
+bool Storage::save(const std::string& filename) {
+	std::ofstream dump(filename);
+	size();
+	if(dump.is_open()){
+		if (db.size() != 0) {
+			for (auto& [key, value] : db) {
+				if (db[key].expires_at.has_value())
+				{
+					dump << key << " " << db[key].value << " " << ttl(key) << "\n";
+				}
+				else
+				{
+					dump << key << " " << db[key].value << " " << -1 << "\n";
+				}
+			}
+			dump.close();
+			return true;
+		}
+		dump.close();
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+bool Storage::load(const std::string& filename) {
+	std::ifstream dump(filename);
+	std::string key;
+	std::string value;
+	long long ttl;
+	if (dump.is_open()) {
+		db.clear();
+		while (dump >> key >> value >> ttl)
+		{
+			set(key, value);
+			if (ttl > 0) {
+				expire(key, static_cast<int>(ttl));
+			}
+		}
+		return true;
+	}
+	return false;
+}
+
